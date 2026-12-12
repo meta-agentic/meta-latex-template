@@ -158,6 +158,8 @@
 \RequirePackage{longtable}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \providecommand{\passthrough}[1]{#1}
+% Pandoc 3.2+ writes \def\LTcaptype{none} before an uncaptioned table.
+\@ifundefined{c@none}{\newcounter{none}}{}
 \setcounter{secnumdepth}{2}
 
 %% ---- Version stamp --------------------------------------------------------

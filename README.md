@@ -71,13 +71,23 @@ opinionated, so a book does not start by choosing fonts:
 | Back matter | Bibliography (natbib, the shared `refs.bib`), index (`\index`, makeindex) |
 | Version | `make book` and CI stamp the tag or commit on the title and copyright pages |
 
-### Written in Markdown
+### Sources: LaTeX or Markdown
 
-The book is written in Markdown with LaTeX mathematics, one file per chapter in
-`book/src/`, so the same files can feed a website. `book/build.sh` converts them
-with Pandoc (version 3) and the filter [`book/pandoc/book.lua`](book/pandoc/book.lua)
-into `book/gen/`, which `book.tex` inputs; `make book` runs both steps. File names
-order the book: `00-*` front matter, `01`–`89` chapters, `90`–`99` appendices.
+A book is written in one of two ways, one file per chapter in `book/src/`; the
+extension says which. File names order the book: `00-*` front matter, `01`–`89`
+chapters, `90`–`99` appendices. `make book` runs `book/build.sh`, which lists the
+sources for `book.tex` and stamps the version, then builds.
+
+- **LaTeX** (`*.tex`, the default): plain chapters with every macro and
+  environment of `bookstyle.sty`. `book/src/` starts with a worked chapter that
+  uses all of them; replace it with the first real one.
+- **Markdown** (`*.md`), with LaTeX mathematics: converted by Pandoc 3 and the
+  filter [`book/pandoc/book.lua`](book/pandoc/book.lua), for a book whose text
+  also feeds a website. The same worked book is in `book/examples/markdown/`;
+  build it with `BOOK_SRC=examples/markdown make book`.
+
+The two can sit in one folder while a book moves from one to the other, but no
+two files may share a name.
 
 | Write in Markdown | Becomes |
 |-------------------|---------|
@@ -91,10 +101,9 @@ order the book: `00-*` front matter, `01`–`89` chapters, `90`–`99` appendice
 | `[]{.index entry="term"}` | an index entry |
 | `[@key]` | a citation from `common/refs.bib` |
 
-All the macros of `bookstyle.sty` (`\R`, `\norm`, `\dd`, `\SI`…) work inside the
-mathematics. Keep a display equation in its paragraph (no blank line before
-or after it) when the sentence continues. `book/src/01-example.md` is a worked
-chapter that uses every convention; replace it with the first real one.
+All the macros of `bookstyle.sty` (`\R`, `\norm`, `\dd`, `\SI`…) work inside
+the mathematics. Keep a display equation in its paragraph (no blank line before
+or after it) when the sentence continues.
 
 ## How it fits together
 
