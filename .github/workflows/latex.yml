@@ -33,8 +33,9 @@ jobs:
       - name: Book (scrbook)
         if: ${{ hashFiles('book/book.tex') != '' }}
         run: |
-          printf '\\def\\bookversion{%s}\n' "$(echo "$GITHUB_REF_NAME" | grep -E '^v[0-9]' || echo "$GITHUB_SHA" | cut -c1-7)" > book/version.tex
-          cd book && latexmk -pdf -interaction=nonstopmode -halt-on-error book.tex
+          apt-get update -qq && apt-get install -y -qq --no-install-recommends pandoc
+          export BOOK_VERSION="$(echo "$GITHUB_REF_NAME" | grep -E '^v[0-9]' || echo "$GITHUB_SHA" | cut -c1-7)"
+          cd book && ./build.sh && latexmk -pdf -interaction=nonstopmode -halt-on-error book.tex
 
       - name: Brand (TikZ standalones)
         if: ${{ hashFiles('brand/logo.tex') != '' }}

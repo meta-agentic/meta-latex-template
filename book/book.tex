@@ -1,6 +1,7 @@
 %% book.tex — a textbook. Class: scrbook (KOMA-Script) with bookstyle.sty.
+%% Source: Markdown in src/, converted to gen/ by build.sh (Pandoc + pandoc/book.lua).
 %% Engine: pdfLaTeX. Bib: BibTeX via natbib, common/refs.bib. Index: makeindex.
-%% Build: `make book` (stamps the commit) or latexmk -pdf book.tex (from here).
+%% Build: `make book`, or ./build.sh && latexmk -pdf book.tex (from here).
 \documentclass[paper=7in:10in, fontsize=10pt, BCOR=8mm, DIV=11,
   twoside, openright, chapterprefix=true, headings=optiontohead,
   numbers=noenddot, bibliography=totoc]{scrbook}
@@ -22,13 +23,13 @@
 \maketitle
 \input{frontmatter/copyright}
 \tableofcontents
-\input{frontmatter/preface}
+\input{gen/front}
 
 \mainmatter
-\input{chapters/01-example}
+\input{gen/main}
 
 \appendix
-\input{appendices/notation}
+\input{gen/appendix}
 \chapter{Solutions to the exercises}
 \printsolutions
 
