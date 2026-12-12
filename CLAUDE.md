@@ -6,7 +6,8 @@ anyone, human or agent, working in it:
 - **pdfLaTeX + BibTeX for every document.** One bibliography (`common/refs.bib`),
   one processor. No biber, no xelatex.
 - **Each document uses its native class:** `acmart` (paper), `beamer` (slides),
-  `tufte-book` (manual), `standalone` (brand). Do not import thesis scaffolding.
+  `tufte-book` (manual), `scrbook` with `book/bookstyle.sty` (book),
+  `standalone` (brand). Do not import thesis scaffolding.
 - **Identity and terms live once, in `common/`.** Never hard-code a colour or
   re-spell a term inline; use the palette tokens and the macros.
 - **No claim ships ungrounded.** Every `\CLAIM{}` goes through

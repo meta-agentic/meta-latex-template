@@ -1,7 +1,7 @@
 # meta-latex-template
 
 A ready-to-use repository for writing LaTeX documentation that has to hold up: a
-research paper, a slide deck, a handbook and a logo, all sharing one visual
+research paper, a slide deck, a handbook, a textbook and a logo, all sharing one visual
 identity and one bibliography, built reproducibly in the same TeX Live image
 locally and in CI, with an adversarial review harness that keeps claims honest.
 
@@ -10,6 +10,7 @@ locally and in CI, with an adversarial review harness that keeps claims honest.
 | **Paper** | ACM `acmart` | [`paper/`](paper/) | `paper/paper.pdf` |
 | **Slides** | `beamer` + `Brand` theme | [`slides/`](slides/) | `slides/slides.pdf` |
 | **Manual** | `tufte-book` | [`manual/`](manual/) | `manual/manual.pdf` |
+| **Book** | `scrbook` + [`bookstyle.sty`](book/bookstyle.sty) | [`book/`](book/) | `book/book.pdf` |
 | **Logo** | TikZ `standalone` | [`brand/`](brand/) | `brand/out/{logo,mark,wordmark}.{pdf,png,svg}` |
 
 Keep the deliverables you need and delete the rest: the Makefile and CI build
@@ -24,7 +25,8 @@ whatever is present.
 2. Make it yours:
    - `common/brand.sty`: set `\brandname` and the palette.
    - `common/macros.sty`: replace `\project` and add your terms.
-   - `paper/paper.tex`, `slides/slides.tex`, `manual/manual.tex`: title, authors.
+   - `paper/paper.tex`, `slides/slides.tex`, `manual/manual.tex`, `book/book.tex`:
+     title, authors (and, for the book, `\bookrepo`, the code repository).
    - `LICENSE`: choose the licence for your content (see below).
    - Delete any deliverable folder you will not use.
 3. Build:
@@ -50,6 +52,27 @@ A host build needs a full-enough distribution; a minimal one lacks `acmart` and
 `tufte-book`. The authoritative build is CI
 ([`.github/workflows/latex.yml`](.github/workflows/latex.yml)); PDFs are uploaded
 as workflow artifacts.
+
+## The book
+
+`book/` is a textbook that teaches with mathematics, code and exercises on the
+same page. Its style, [`book/bookstyle.sty`](book/bookstyle.sty), is deliberately
+opinionated, so a book does not start by choosing fonts:
+
+| Element | Choice |
+|---------|--------|
+| Page | 7 × 10 in, two-sided, chapters open on the right (KOMA-Script `scrbook`) |
+| Type | Palatino text and mathematics, sans-serif headings, Latin Modern code |
+| Statements | Theorem, lemma, proposition, corollary, definition, example, remark: one counter per chapter |
+| Notation | `\R`, `\vec`, `\mat`, `\abs`, `\norm`, `\floor`, `\fract`, `\dd`, `\E`, `\Var`; listed in the notation appendix |
+| Boxes | Two only: `keyidea` (what the chapter must leave behind) and `\notebook{url}{text}` (the interactive version of a passage) |
+| Code | `listings` with WGSL and TypeScript; `\coderef{path}` links a file in the code repository |
+| Exercises | `exercise` per chapter; a `solution` written after it is collected and printed by `\printsolutions` |
+| Back matter | Bibliography (natbib, the shared `refs.bib`), index (`\index`, makeindex) |
+| Version | `make book` and CI stamp the tag or commit on the title and copyright pages |
+
+`book/chapters/01-example.tex` is a worked chapter that uses every element;
+replace it with the first real one.
 
 ## How it fits together
 

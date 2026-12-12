@@ -24,6 +24,8 @@
 paper/paper.pdf
 slides/slides.pdf
 manual/manual.pdf
+book/book.pdf
+book/version.tex
 
 # Brand: keep the .tex sources, ignore generated output.
 brand/out/

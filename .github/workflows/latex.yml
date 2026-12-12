@@ -30,6 +30,12 @@ jobs:
         if: ${{ hashFiles('manual/manual.tex') != '' }}
         run: cd manual && latexmk -pdf -interaction=nonstopmode -halt-on-error manual.tex
 
+      - name: Book (scrbook)
+        if: ${{ hashFiles('book/book.tex') != '' }}
+        run: |
+          printf '\\def\\bookversion{%s}\n' "$(echo "$GITHUB_REF_NAME" | grep -E '^v[0-9]' || echo "$GITHUB_SHA" | cut -c1-7)" > book/version.tex
+          cd book && latexmk -pdf -interaction=nonstopmode -halt-on-error book.tex
+
       - name: Brand (TikZ standalones)
         if: ${{ hashFiles('brand/logo.tex') != '' }}
         run: cd brand && latexmk -pdf -output-directory=out -interaction=nonstopmode -halt-on-error logo.tex mark.tex wordmark.tex
@@ -46,6 +52,7 @@ jobs:
             paper/paper.pdf
             slides/slides.pdf
             manual/manual.pdf
+            book/book.pdf
             brand/out/*.pdf
             brand/out/*.png
             brand/out/*.svg

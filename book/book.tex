@@ -1,0 +1,40 @@
+%% book.tex — a textbook. Class: scrbook (KOMA-Script) with bookstyle.sty.
+%% Engine: pdfLaTeX. Bib: BibTeX via natbib, common/refs.bib. Index: makeindex.
+%% Build: `make book` (stamps the commit) or latexmk -pdf book.tex (from here).
+\documentclass[paper=7in:10in, fontsize=10pt, BCOR=8mm, DIV=11,
+  twoside, openright, chapterprefix=true, headings=optiontohead,
+  numbers=noenddot, bibliography=totoc]{scrbook}
+
+\usepackage{../common/brand}
+\usepackage{../common/macros}
+\newcommand{\bookrepo}{https://example.org/repository}
+\usepackage{bookstyle}
+
+\title{The \project Book}
+\subtitle{One line on what the reader will be able to do}
+\author{Author Name}
+\publishers{\brandname}
+\date{Version \bookversion}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+\input{frontmatter/copyright}
+\tableofcontents
+\input{frontmatter/preface}
+
+\mainmatter
+\input{chapters/01-example}
+
+\appendix
+\input{appendices/notation}
+\chapter{Solutions to the exercises}
+\printsolutions
+
+\backmatter
+\bibliographystyle{plainnat}
+\bibliography{../common/refs}
+\printindex
+
+\end{document}
