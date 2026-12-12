@@ -71,8 +71,30 @@ opinionated, so a book does not start by choosing fonts:
 | Back matter | Bibliography (natbib, the shared `refs.bib`), index (`\index`, makeindex) |
 | Version | `make book` and CI stamp the tag or commit on the title and copyright pages |
 
-`book/chapters/01-example.tex` is a worked chapter that uses every element;
-replace it with the first real one.
+### Written in Markdown
+
+The book is written in Markdown with LaTeX mathematics, one file per chapter in
+`book/src/`, so the same files can feed a website. `book/build.sh` converts them
+with Pandoc (version 3) and the filter [`book/pandoc/book.lua`](book/pandoc/book.lua)
+into `book/gen/`, which `book.tex` inputs; `make book` runs both steps. File names
+order the book: `00-*` front matter, `01`–`89` chapters, `90`–`99` appendices.
+
+| Write in Markdown | Becomes |
+|-------------------|---------|
+| `# Title {#ch:x}`, `## Section`, `## Exercises {-}` | chapter, section, unnumbered section |
+| `$x$`, `$$ … $$`, `$$ … \label{eq:x} $$` | inline, display, numbered equation |
+| `::: {.theorem #thm:x title="Name"}` … `:::` | a statement (`theorem`, `lemma`, `proposition`, `corollary`, `definition`, `example`, `remark`, `proof`, `exercise`, `solution`, `keyidea`) |
+| `::: {.notebook href="https://…"}` … `:::` | the *Try it* pointer |
+| `[](#thm:x)`, `[](#thm:x){.Cref}` | `\cref`, `\Cref` |
+| `` ```{.wgsl #lst:x caption="…"} `` | a numbered WGSL listing (also `ts`) |
+| `` `path`{.coderef} `` | a link to a file in the code repository |
+| `[]{.index entry="term"}` | an index entry |
+| `[@key]` | a citation from `common/refs.bib` |
+
+All the macros of `bookstyle.sty` (`\R`, `\norm`, `\dd`, `\SI`…) work inside the
+mathematics. Keep a display equation in its paragraph (no blank line before
+or after it) when the sentence continues. `book/src/01-example.md` is a worked
+chapter that uses every convention; replace it with the first real one.
 
 ## How it fits together
 

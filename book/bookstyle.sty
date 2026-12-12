@@ -152,6 +152,14 @@
 \newcommand{\booksolutionitem}[2]{%
   \par\medskip\noindent{\sffamily\bfseries Exercise #1.}\enspace #2\par}
 
+%% ---- What Pandoc's LaTeX writer expects ------------------------------------
+%% The chapters are written in Markdown and converted by Pandoc with
+%% pandoc/book.lua; these are the few macros its output uses.
+\RequirePackage{longtable}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\setcounter{secnumdepth}{2}
+
 %% ---- Version stamp --------------------------------------------------------
 %% `make book` and CI write book/version.tex with the commit; a build outside
 %% git says "draft".

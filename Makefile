@@ -49,10 +49,10 @@ slides:
 manual:
 	cd manual  && $(LATEXMK) manual.tex
 
-# The book stamps its version: the tag or commit, "-dirty" if uncommitted.
+# The book: Markdown in book/src, converted by Pandoc in book/build.sh, which
+# also stamps the version (the tag or commit, "-dirty" if uncommitted).
 book:
-	printf '\\def\\bookversion{%s}\n' "$$(git describe --tags --always --dirty 2>/dev/null || echo draft)" > book/version.tex
-	cd book    && $(LATEXMK) book.tex
+	cd book    && ./build.sh && $(LATEXMK) book.tex
 
 logo:
 	cd brand   && $(LATEXMK) -output-directory=out logo.tex mark.tex wordmark.tex
