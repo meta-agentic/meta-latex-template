@@ -1,6 +1,6 @@
 # Makefile — build every deliverable present in this repo. Engine: pdfLaTeX
 # via latexmk (see .latexmkrc).
-# Targets: paper slides manual logo raster all clean help.
+# Targets: paper slides manual book logo raster all clean help.
 #
 # Two ways to build:
 #   make all            — host TeX (needs a full-enough distribution)
@@ -20,7 +20,7 @@ DOCKERBIN := $(shell command -v docker 2>/dev/null \
   || echo /Applications/Docker.app/Contents/Resources/bin/docker)
 
 # Deliverables present: <dir>/<dir>.tex exists.
-DOCS := $(foreach d,paper slides manual,$(if $(wildcard $(d)/$(d).tex),$(d)))
+DOCS := $(foreach d,paper slides manual book,$(if $(wildcard $(d)/$(d).tex),$(d)))
 LOGO := $(if $(wildcard brand/logo.tex),logo)
 
 ifdef DOCKER
@@ -31,7 +31,7 @@ FORCE:
 .PHONY: FORCE
 else
 
-.PHONY: all paper slides manual logo raster clean help
+.PHONY: all paper slides manual book logo raster clean help
 
 help:
 	@echo "present: $(DOCS) $(LOGO)"
@@ -48,6 +48,11 @@ slides:
 
 manual:
 	cd manual  && $(LATEXMK) manual.tex
+
+# The book stamps its version: the tag or commit, "-dirty" if uncommitted.
+book:
+	printf '\\def\\bookversion{%s}\n' "$$(git describe --tags --always --dirty 2>/dev/null || echo draft)" > book/version.tex
+	cd book    && $(LATEXMK) book.tex
 
 logo:
 	cd brand   && $(LATEXMK) -output-directory=out logo.tex mark.tex wordmark.tex
