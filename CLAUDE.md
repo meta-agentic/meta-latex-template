@@ -8,9 +8,10 @@ anyone, human or agent, working in it:
 - **Each document uses its native class:** `acmart` (paper), `beamer` (slides),
   `tufte-book` (manual), `scrbook` with `book/bookstyle.sty` (book),
   `standalone` (brand). Do not import thesis scaffolding.
-- **The book is written in Markdown** (`book/src/`), converted by
-  `book/build.sh`; never edit `book/gen/`. A new convention goes into
-  `book/pandoc/book.lua` and the README table together.
+- **The book is written in LaTeX or in Markdown** (`book/src/`, one file per
+  chapter); `book/build.sh` prepares both, and `book/gen/` is never edited. A
+  new Markdown convention goes into `book/pandoc/book.lua` and the README table
+  together.
 - **Identity and terms live once, in `common/`.** Never hard-code a colour or
   re-spell a term inline; use the palette tokens and the macros.
 - **No claim ships ungrounded.** Every `\CLAIM{}` goes through

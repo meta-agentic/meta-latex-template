@@ -35,7 +35,14 @@ jobs:
         run: |
           apt-get update -qq && apt-get install -y -qq --no-install-recommends pandoc
           export BOOK_VERSION="$(echo "$GITHUB_REF_NAME" | grep -E '^v[0-9]' || echo "$GITHUB_SHA" | cut -c1-7)"
-          cd book && ./build.sh && latexmk -pdf -interaction=nonstopmode -halt-on-error book.tex
+          cd book
+          # The Markdown example must keep building; the book itself is built last.
+          if [ -d examples/markdown ]; then
+            BOOK_SRC=examples/markdown ./build.sh
+            latexmk -pdf -interaction=nonstopmode -halt-on-error book.tex
+            latexmk -c book.tex
+          fi
+          ./build.sh && latexmk -pdf -interaction=nonstopmode -halt-on-error book.tex
 
       - name: Brand (TikZ standalones)
         if: ${{ hashFiles('brand/logo.tex') != '' }}
