@@ -97,6 +97,19 @@ book/
    stamps the version, and stops with a message if both folders hold chapters.
    CI does the same on every push and uploads the PDF as an artifact.
 
+On a host TeX that is not a full distribution (BasicTeX, a minimal TeX Live),
+`make book` stops on the first missing package, such as `contour.sty`. Either
+build in the CI image with `make DOCKER=1 book`, or add what the book loads:
+
+```bash
+sudo tlmgr update --self
+sudo tlmgr install latexmk koma-script contour pgf tcolorbox environ tikzfill \
+  pdfcol imakeidx cleveref siunitx translations enumitem xpatch booktabs \
+  caption microtype natbib listings mathpazo fpl palatino helvetic lmodern ec
+```
+
+The Markdown route also needs Pandoc 3 (`brew install pandoc`).
+
 To try the Markdown example without moving anything:
 `cd book && ./build.sh examples/markdown && latexmk -pdf book.tex`.
 
