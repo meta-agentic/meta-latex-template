@@ -49,8 +49,8 @@ slides:
 manual:
 	cd manual  && $(LATEXMK) manual.tex
 
-# The book: book/build.sh lists the sources in book/src (LaTeX, or Markdown it
-# converts with Pandoc) and stamps the version (tag or commit, "-dirty").
+# The book: book/build.sh takes the chapters from book/src (LaTeX) or
+# book/markdown (Markdown, converted with Pandoc) and stamps the version.
 book:
 	cd book    && ./build.sh && $(LATEXMK) book.tex
 

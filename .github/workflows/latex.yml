@@ -38,7 +38,7 @@ jobs:
           cd book
           # The Markdown example must keep building; the book itself is built last.
           if [ -d examples/markdown ]; then
-            BOOK_SRC=examples/markdown ./build.sh
+            ./build.sh examples/markdown
             latexmk -pdf -interaction=nonstopmode -halt-on-error book.tex
             latexmk -c book.tex
           fi

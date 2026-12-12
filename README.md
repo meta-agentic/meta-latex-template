@@ -71,23 +71,36 @@ opinionated, so a book does not start by choosing fonts:
 | Back matter | Bibliography (natbib, the shared `refs.bib`), index (`\index`, makeindex) |
 | Version | `make book` and CI stamp the tag or commit on the title and copyright pages |
 
-### Sources: LaTeX or Markdown
+### Write it in LaTeX or in Markdown
 
-A book is written in one of two ways, one file per chapter in `book/src/`; the
-extension says which. File names order the book: `00-*` front matter, `01`–`89`
-chapters, `90`–`99` appendices. `make book` runs `book/build.sh`, which lists the
-sources for `book.tex` and stamps the version, then builds.
+The folder says which, one file per chapter:
 
-- **LaTeX** (`*.tex`, the default): plain chapters with every macro and
-  environment of `bookstyle.sty`. `book/src/` starts with a worked chapter that
-  uses all of them; replace it with the first real one.
-- **Markdown** (`*.md`), with LaTeX mathematics: converted by Pandoc 3 and the
-  filter [`book/pandoc/book.lua`](book/pandoc/book.lua), for a book whose text
-  also feeds a website. The same worked book is in `book/examples/markdown/`;
-  build it with `BOOK_SRC=examples/markdown make book`.
+```
+book/
+├── book.tex          the book's frame: title, front matter, appendices, back matter
+├── bookstyle.sty     the style
+├── src/              LaTeX chapters (*.tex)       ← the template starts here
+├── markdown/         Markdown chapters (*.md)     ← or here, never both
+└── examples/markdown/  the worked chapter in Markdown, to copy from
+```
 
-The two can sit in one folder while a book moves from one to the other, but no
-two files may share a name.
+1. **Pick one folder** and put the chapters there:
+   - **LaTeX:** `book/src/*.tex`, with every macro and environment of
+     `bookstyle.sty`. The template ships a worked chapter there; replace it.
+   - **Markdown:** `book/markdown/*.md`, with LaTeX mathematics, for a book whose
+     text also feeds a website. Start from `book/examples/markdown/`, and empty
+     `book/src/`.
+2. **Name the files in reading order:** `00-*` is front matter (the preface),
+   `01`–`89` are chapters, `90`–`99` are appendices.
+3. **Build:** `make book` (or `make DOCKER=1 book`) writes `book/book.pdf`. It
+   finds the folder with chapters, converts Markdown with Pandoc 3 when needed,
+   stamps the version, and stops with a message if both folders hold chapters.
+   CI does the same on every push and uploads the PDF as an artifact.
+
+To try the Markdown example without moving anything:
+`cd book && ./build.sh examples/markdown && latexmk -pdf book.tex`.
+
+Markdown conventions, converted by [`book/pandoc/book.lua`](book/pandoc/book.lua):
 
 | Write in Markdown | Becomes |
 |-------------------|---------|
